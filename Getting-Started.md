@@ -1,5 +1,3 @@
-<a href="http://kovach.me/nanoscope/"><img src="NanoscopeLogo.png" width="400px"></img></a>
-
 [![NPM](https://nodei.co/npm/nanoscope.png?compact=true)](https://nodei.co/npm/nanoscope/)
 
 <img src="https://travis-ci.org/5outh/nanoscope.svg?branch=master"></img> [![Coverage Status](https://coveralls.io/repos/5outh/nanoscope/badge.svg?branch=master)](https://coveralls.io/r/5outh/nanoscope?branch=master)
