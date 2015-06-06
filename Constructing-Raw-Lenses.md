@@ -23,20 +23,93 @@ lens.view([1, 2, 3, 4]).get();
 
 This is a bit more verbose, but very powerful -- with this functionality, it becomes possible to create reusable Lenses that don't care about their input. In the same sense that `nanoscope` allows us to perform a wide array of operations on any single input, raw Lenses allow us to perform the same operation on a wide array of inputs.
 
-Note: The chainable utility functions of `nanoscope` all use these "raw Lenses" under the hood. Below is a reference list of which functions map to which Lenses.
+Note: The chainable utility functions of `nanoscope` all use these "raw Lenses" under the hood. Below is a reference list of which functions map to which Lenses internally.
 
 ### Raw Lens List
 
-- FilterLens: `filter`
-- IndexedLens: `index`
-- SliceLens: `slice`
-- PathLens: `path`
-- PluckLens: `pluck`
-- Optional: `catch`
-- Compose: `compose`
-- ConjunctiveLens: `and`
-- DisjunctiveLens: `or`
+#### `nanoscope.FilterLens`
+##### Utility function counterpart: `filter`
+##### Example
+```js
+var lens = new nanoscope.FilterLens(function (elem) {
+    return (elem % 2 === 0);
+});
+```
 
-The last one is a bit different:
+#### `nanoscope.IndexedLens`
+##### Utility function counterpart: `index`
+##### Example
+```js
+var lens = new nanoscope.IndexedLens(2);
+```
 
-- MultiLens: Never used directly, but used in several places to focus on multiple places in a structure. A `MultiLens` accepts an array of Lenses as an argument and focuses on each of their foci simultaneously.
+#### `nanoscope.SliceLens`
+##### Utility function counterpart: `slice`
+##### Example
+```js
+var lens = new nanoscope.SliceLens(0, 5);
+```
+
+#### `nanoscope.PathLens`
+##### Utility function counterpart: `path`
+##### Example
+```js
+var lens = new nanoscope.PathLens('a.b');
+```
+
+#### `nanoscope.PluckLens`
+##### Utility function counterpart: `pluck`
+##### Example
+```js
+var lens = new nanoscope.PluckLens(['a', 'b']);
+```
+
+
+#### `nanoscope.Optional`
+##### Utility function counterpart: `catch`
+##### Example
+```js
+var lens = new nanoscope.Optional(
+    Getter.fromLens(new IdLens())
+).set(10, 20);
+```
+
+#### `nanoscope.Compose`
+##### Utility function counterpart: `compose`
+##### Example
+```js
+var lens = new nanoscope.Compose(
+    new IndexedLens(1),
+    new IndexedLens(0)
+);
+```
+
+#### `nanoscope.ConjunctiveLens`
+##### Utility function counterpart: `and`
+##### Example
+```js
+lens = new nanoscope.ConjunctiveLens(
+    new PathLens('foo'),
+    new PathLens('bar')
+);
+```
+
+#### `nanoscope.DisjunctiveLens`
+##### Utility function counterpart: `or`
+##### Example
+```js
+lens = new nanoscope.DisjunctiveLens(
+    new PathLens('foo'),
+    new PathLens('bar')
+);
+```
+
+#### `nanoscope.MultiLens`
+##### Utility function counterpart: none
+##### Example
+```js
+var lens = new MultiLens([
+    new IndexedLens(0),
+    new IndexedLens(1)
+]);
+```
